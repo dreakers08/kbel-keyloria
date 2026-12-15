@@ -1,0 +1,265 @@
+export interface SecretPicture {
+  id: string;
+  label: string;
+  bg: string;
+  accent: string;
+  grid: string[];
+  palette: Record<string, string>;
+}
+
+/**
+ * 12 unmistakably distinct 10x10 pixel-art Secret Pictures for kid-friendly passwordless login.
+ */
+export const SECRET_PICTURES: SecretPicture[] = [
+  {
+    id: "apple",
+    label: "Apple",
+    bg: "#2f1b28",
+    accent: "#f07a6e",
+    palette: { g: "#6edc8c", b: "#8b5a2b", r: "#f05a4f", h: "#ff9b8f", o: "#2a1d3e" },
+    grid: [
+      "....gb....",
+      "...ggb....",
+      "..oooo.oo.",
+      ".oohrrrooo",
+      "oorrrrrrro",
+      "orhrrrrrro",
+      "orrrrrrrro",
+      ".orrrrrro.",
+      "..oorroo..",
+      "....oo....",
+    ],
+  },
+  {
+    id: "star",
+    label: "Gold Star",
+    bg: "#2d251b",
+    accent: "#f0c860",
+    palette: { y: "#f0c860", h: "#fff3a8", d: "#c8981e", o: "#2a1d3e" },
+    grid: [
+      "....oo....",
+      "...oyyo...",
+      "...ohyo...",
+      "oooyyyoooo",
+      "oyyhhyyyyo",
+      ".oyyyyyyo.",
+      "..oyddyo..",
+      ".oyy..yyo.",
+      ".oo....oo.",
+      "..........",
+    ],
+  },
+  {
+    id: "rocket",
+    label: "Rocket",
+    bg: "#1b2438",
+    accent: "#7fc8f0",
+    palette: { w: "#fff6e0", r: "#f07a6e", b: "#7fc8f0", y: "#f0c860", o: "#2a1d3e" },
+    grid: [
+      "....oo....",
+      "...orro...",
+      "..owwwwo..",
+      "..owbbwo..",
+      ".oowbbwoo.",
+      ".orwwwwro.",
+      "oorwwwwroo",
+      ".oo.yy.oo.",
+      "...y..y...",
+      "..........",
+    ],
+  },
+  {
+    id: "crown",
+    label: "Crown",
+    bg: "#2c221a",
+    accent: "#ffd166",
+    palette: { y: "#f0c860", d: "#c8981e", r: "#f07a6e", b: "#7fe8d0", o: "#2a1d3e" },
+    grid: [
+      "..........",
+      ".o..oo..o.",
+      "oyooyyooyo",
+      "oyyoyyoyyo",
+      "oyrybyyryo",
+      "oyyyyyyyyo",
+      "oddddddddo",
+      "oooooooooo",
+      "..........",
+      "..........",
+    ],
+  },
+  {
+    id: "cat",
+    label: "Kitty",
+    bg: "#2b2038",
+    accent: "#f0a060",
+    palette: { c: "#f0a060", w: "#fff6e0", p: "#ff8fc8", o: "#2a1d3e" },
+    grid: [
+      ".oo....oo.",
+      "occo..occo",
+      "occcccccco",
+      "ocowccwoco",
+      "occcppccco",
+      ".ocwwwwco.",
+      "..occcco..",
+      "..ooccoo..",
+      "..........",
+      "..........",
+    ],
+  },
+  {
+    id: "frog",
+    label: "Frog",
+    bg: "#182b24",
+    accent: "#6edc8c",
+    palette: { g: "#6edc8c", l: "#b8f5a8", w: "#fff6e0", o: "#2a1d3e" },
+    grid: [
+      ".oo....oo.",
+      "owwo..owwo",
+      "owoo..oowo",
+      ".oggggggo.",
+      "oggggggggo",
+      "ogllllllgo",
+      "oggggggggo",
+      ".oooooooo.",
+      "..........",
+      "..........",
+    ],
+  },
+  {
+    id: "gem",
+    label: "Diamond",
+    bg: "#162836",
+    accent: "#7fe8d0",
+    palette: { c: "#7fe8d0", b: "#3fa894", w: "#ffffff", o: "#2a1d3e" },
+    grid: [
+      "..oooooo..",
+      ".owcccccbo",
+      "owccccccbo",
+      "oooooooooo",
+      ".occcccbo.",
+      "..occcbo..",
+      "...ocbo...",
+      "....oo....",
+      "..........",
+      "..........",
+    ],
+  },
+  {
+    id: "pizza",
+    label: "Pizza",
+    bg: "#30211c",
+    accent: "#f0a060",
+    palette: { b: "#d9924c", y: "#f0c860", r: "#e85046", o: "#2a1d3e" },
+    grid: [
+      ".oooooooo.",
+      "obbbbbbbbo",
+      ".oyyryyyo.",
+      "..oyyyyo..",
+      "..oyryyo..",
+      "...oyyo...",
+      "...oyro...",
+      "....oo....",
+      "..........",
+      "..........",
+    ],
+  },
+  {
+    id: "sun",
+    label: "Sun",
+    bg: "#2e2416",
+    accent: "#ffd166",
+    palette: { y: "#ffd166", r: "#f0a060", o: "#2a1d3e" },
+    grid: [
+      "....rr....",
+      ".r..oo..r.",
+      "..oyyyyo..",
+      ".oyyyyyyo.",
+      "royyoyyoyr",
+      ".oyyyyyyo.",
+      "..oyyyyo..",
+      ".r..oo..r.",
+      "....rr....",
+      "..........",
+    ],
+  },
+  {
+    id: "bee",
+    label: "Honey Bee",
+    bg: "#28231a",
+    accent: "#f0c860",
+    palette: { w: "#dff6ff", y: "#f0c860", o: "#2a1d3e" },
+    grid: [
+      "..ww..ww..",
+      ".wwwwwwww.",
+      "..oooooo..",
+      ".oyyooyyo.",
+      "oyyoooyyoo",
+      "oyyoooyyoo",
+      ".oyyooyyo.",
+      "..oooooo..",
+      "..........",
+      "..........",
+    ],
+  },
+  {
+    id: "mushroom",
+    label: "Mushroom",
+    bg: "#2d1d24",
+    accent: "#f07a6e",
+    palette: { r: "#f05a4f", w: "#fff6e0", s: "#f0dcc0", o: "#2a1d3e" },
+    grid: [
+      "..oooooo..",
+      ".orwrrwro.",
+      "orrwrrwrro",
+      "orrrrrrrro",
+      "oooooooooo",
+      "..osssso..",
+      "..osssso..",
+      "..oooooo..",
+      "..........",
+      "..........",
+    ],
+  },
+  {
+    id: "rainbow",
+    label: "Rainbow",
+    bg: "#1f2038",
+    accent: "#b8a0f0",
+    palette: { r: "#f07a6e", y: "#f0c860", g: "#6edc8c", b: "#7fc8f0", w: "#fff6e0" },
+    grid: [
+      "..rrrrrr..",
+      ".rryyyyrr.",
+      "ryggggggyr",
+      "ygbbbbbbgy",
+      "gb......bg",
+      "ww......ww",
+      "wwww..wwww",
+      "..........",
+      "..........",
+      "..........",
+    ],
+  },
+];
+
+export const SECRET_PICTURE_MAP: Record<string, SecretPicture> = Object.fromEntries(
+  SECRET_PICTURES.map((p) => [p.id, p]),
+);
+
+export const HERO_AVATARS = [
+  { id: "pop", name: "Pop", img: "/site/img/hero_pop.png" },
+  { id: "pip", name: "Pip", img: "/site/img/hero_pip.png" },
+  { id: "rexo", name: "Rexo", img: "/site/img/hero_rexo.png" },
+  { id: "juno", name: "Juno", img: "/site/img/hero_juno.png" },
+  { id: "ember", name: "Ember", img: "/site/img/hero_ember.png" },
+  { id: "bruno", name: "Bruno", img: "/site/img/hero_bruno.png" },
+  { id: "mochi", name: "Mochi", img: "/site/img/hero_mochi.png" },
+  { id: "inky", name: "Inky", img: "/site/img/hero_inky.png" },
+] as const;
+
+export function randomSecretPictureId(): string {
+  return SECRET_PICTURES[Math.floor(Math.random() * SECRET_PICTURES.length)].id;
+}
+
+export function randomHeroAvatarId(): string {
+  return HERO_AVATARS[Math.floor(Math.random() * HERO_AVATARS.length)].id;
+}

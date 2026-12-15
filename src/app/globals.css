@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Jersey 10";
+  src: url("/fonts/jersey10.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("/fonts/pressstart2p.woff") format("woff");
+  font-display: swap;
+}
+
+:root {
+  --background: #171226;
+  --foreground: #fff6e0;
+  --card: #2a2238;
+  --card-foreground: #fff6e0;
+  --popover: #2a2238;
+  --popover-foreground: #fff6e0;
+  --primary: #f0c860;
+  --primary-foreground: #2a1d3e;
+  --secondary: #3a2f4e;
+  --secondary-foreground: #fff6e0;
+  --muted: #241c36;
+  --muted-foreground: #c8bce0;
+  --accent: #7fe8d0;
+  --accent-foreground: #171226;
+  --destructive: #f07a6e;
+  --destructive-foreground: #fff6e0;
+  --border: #3a2f4e;
+  --input: #3a2f4e;
+  --ring: #7fe8d0;
+  --radius: 0px;
+  --font-px: "Jersey 10", system-ui, sans-serif;
+  --font-title: "Press Start 2P", "Jersey 10", monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-px);
+  --font-mono: var(--font-title);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-px);
+  letter-spacing: 0.02em;
+}
+
+img {
+  image-rendering: pixelated;
+}
+
+.font-pixel-title {
+  font-family: var(--font-title);
+}
+
+.font-pixel-body {
+  font-family: var(--font-px);
+}
+
+.pixel-stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff6e0aa 50%, transparent 51%),
+    radial-gradient(2px 2px at 140px 90px, #b8a8d8aa 50%, transparent 51%),
+    radial-gradient(2px 2px at 260px 160px, #fff6e077 50%, transparent 51%);
+  background-size: 300px 220px;
+  opacity: 0.5;
+}
+
+.pixel-shadow {
+  box-shadow: 0 6px 0 #0d0a16;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #171226 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

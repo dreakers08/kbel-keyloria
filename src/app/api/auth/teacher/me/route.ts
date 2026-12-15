@@ -1,0 +1,12 @@
+import { NextResponse } from "next/server";
+import { getCurrentTeacher } from "@/lib/auth";
+
+export async function GET() {
+  const teacher = await getCurrentTeacher();
+  if (!teacher) {
+    return NextResponse.json({ teacher: null }, { status: 401 });
+  }
+  return NextResponse.json({
+    teacher: { id: teacher.id, name: teacher.name, email: teacher.email },
+  });
+}
