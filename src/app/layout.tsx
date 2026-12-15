@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Keyloria Kingdom · Typing, math and spelling adventure for kids",
+  title: "KBEL Keyloria · Typing, math and spelling adventure for kids",
   description:
     "A free pixel-art adventure for kids and classrooms: typing, math and spelling in one game with Secret Picture student login.",
   icons: {

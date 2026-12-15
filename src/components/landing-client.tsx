@@ -752,7 +752,7 @@ export function LandingClient({
 
       <footer className="wrap">
         <p>
-          Keyloria Kingdom · Classroom &amp; Secret Picture Edition ·{" "}
+          KBEL Keyloria · Classroom &amp; Secret Picture Edition ·{" "}
           <Link href="/privacy" className="text-[#7fe8d0] underline">
             Privacy
           </Link>

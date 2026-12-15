@@ -1125,7 +1125,7 @@ export function ClassDetailClient({
       {/* Printable Student Login Cards */}
       <div className="hidden print:block p-6">
         <h1 className="text-2xl font-bold mb-2">
-          Keyloria Kingdom · Student Login Cards ({classroom.name})
+          KBEL Keyloria · Student Login Cards ({classroom.name})
         </h1>
         <p className="mb-6 text-sm">
           Go to <b>/login</b> · Enter Class Code <b>{classroom.code}</b> · Pick your Name · Tap your Secret Picture!
