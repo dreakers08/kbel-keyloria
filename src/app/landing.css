@@ -20,9 +20,9 @@
   --orange2: #b86a30;
   --px: "Jersey 10", system-ui, sans-serif;
   --title: "Press Start 2P", "Jersey 10", monospace;
-  --W: 1180px;
-  --gut: 24px;
-  --gap: 20px;
+  --W: 1380px;
+  --gut: 28px;
+  --gap: 22px;
   font: 400 24px/1.35 var(--px);
   color: var(--ink);
 }
