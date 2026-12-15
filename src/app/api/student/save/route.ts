@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentStudent } from "@/lib/auth";
 import { getStudentSave, upsertStudentSave } from "@/lib/db";
+import { computeStudentProgress } from "@/lib/progress";
 
 function computeSummaryFromSave(saveObj: Record<string, unknown>) {
   const xp = Number(saveObj.xp) || 0;
@@ -8,29 +9,8 @@ function computeSummaryFromSave(saveObj: Record<string, unknown>) {
   const timeSecs = Number(saveObj.time) || 0;
   const currentStream = typeof saveObj.stream === "string" ? saveObj.stream : "typing";
 
-  let lessonsDone = 0;
-  const best = (saveObj.best && typeof saveObj.best === "object" ? saveObj.best : {}) as Record<
-    string,
-    number
-  >;
-  const doneLessonIdx = new Set<string>();
-  for (const [key, stars] of Object.entries(best)) {
-    if (stars >= 1) doneLessonIdx.add(key.split("-")[0]);
-  }
-  lessonsDone += doneLessonIdx.size;
-
-  const streams = (
-    saveObj.streams && typeof saveObj.streams === "object" ? saveObj.streams : {}
-  ) as Record<string, { best?: Record<string, number> }>;
-  for (const st of Object.values(streams)) {
-    if (st?.best) {
-      const sSet = new Set<string>();
-      for (const [key, stars] of Object.entries(st.best)) {
-        if (stars >= 1) sSet.add(key.split("-")[0]);
-      }
-      lessonsDone += sSet.size;
-    }
-  }
+  const progress = computeStudentProgress(JSON.stringify(saveObj), null, null);
+  const lessonsDone = progress.totalLessonsCompleted;
 
   const hist = Array.isArray(saveObj.hist)
     ? (saveObj.hist as Array<{ w?: number; a?: number }>).slice(-12)

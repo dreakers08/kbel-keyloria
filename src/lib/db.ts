@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import type { DatabaseSync } from "node:sqlite";
 import { randomHeroAvatarId, randomSecretPictureId } from "./secret-pictures";
+import { computeStudentProgress, type StudentProgressSummary } from "./progress";
 
 export interface TeacherRow {
   id: string;
@@ -45,6 +46,7 @@ export interface StudentWithStats extends StudentRow {
   minutes_played: number;
   current_stream: string;
   updated_at: string | null;
+  progress: StudentProgressSummary;
 }
 
 export interface StudentSaveRow {
@@ -482,8 +484,10 @@ export async function deleteClass(classId: string): Promise<void> {
 
 /* ---------- Student queries ---------- */
 export async function getStudentsByClass(classId: string): Promise<StudentWithStats[]> {
-  const rows = await query<StudentWithStats>(
+  const classroom = await getClassById(classId);
+  const rows = await query<StudentWithStats & { save_json?: string | null }>(
     `SELECT s.*,
+            sv.save_json AS save_json,
             COALESCE(sv.xp, 0) AS xp,
             COALESCE(sv.gems, 0) AS gems,
             COALESCE(sv.lessons_done, 0) AS lessons_done,
@@ -498,15 +502,25 @@ export async function getStudentsByClass(classId: string): Promise<StudentWithSt
      ORDER BY lower(s.first_name) ASC, s.created_at ASC`,
     [classId],
   );
-  return rows.map((r) => ({
-    ...r,
-    xp: Number(r.xp),
-    gems: Number(r.gems),
-    lessons_done: Number(r.lessons_done),
-    avg_wpm: Number(r.avg_wpm),
-    avg_acc: Number(r.avg_acc),
-    minutes_played: Number(r.minutes_played),
-  }));
+  return rows.map((r) => {
+    const progress = computeStudentProgress(
+      r.save_json,
+      classroom?.assigned_lesson,
+      classroom?.class_spelling_words,
+    );
+    const { save_json: _ignored, ...rest } = r;
+    void _ignored;
+    return {
+      ...rest,
+      xp: Number(r.xp),
+      gems: Number(r.gems),
+      lessons_done: Number(r.lessons_done),
+      avg_wpm: Number(r.avg_wpm),
+      avg_acc: Number(r.avg_acc),
+      minutes_played: Number(r.minutes_played),
+      progress,
+    };
+  });
 }
 
 export async function getStudentById(id: string): Promise<StudentRow | undefined> {

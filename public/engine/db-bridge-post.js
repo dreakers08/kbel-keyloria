@@ -63,6 +63,18 @@
     };
   }
 
+  if (typeof results === "function") {
+    var origResults = results;
+    results = function () {
+      var out = origResults.apply(this, arguments);
+      clearTimeout(syncTimer);
+      setTimeout(function () {
+        pushSaveNow(false);
+      }, 250);
+      return out;
+    };
+  }
+
   window.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") {
       clearTimeout(syncTimer);
@@ -71,6 +83,15 @@
   });
 
   if (typeof ACT === "object" && ACT) {
+    var origAsgSubmit = ACT.asgSubmit;
+    if (typeof origAsgSubmit === "function") {
+      ACT.asgSubmit = function () {
+        clearTimeout(syncTimer);
+        pushSaveNow(false);
+        return origAsgSubmit.apply(this, arguments);
+      };
+    }
+
     ACT.players = function () {
       try {
         window.parent.postMessage({ type: "kk-switch-student" }, "*");
