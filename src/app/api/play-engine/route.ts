@@ -147,7 +147,7 @@ export async function GET() {
   <script>window.__KK_SESSION = ${safeJson};</script>
   <script src="/engine/db-bridge-pre.js"></script>
   ${scriptTags}
-  <script src="/engine/db-bridge-post.js?v=sd3"></script>
+  <script src="/engine/db-bridge-post.js?v=sd4"></script>
 </body>
 </html>`;
 
