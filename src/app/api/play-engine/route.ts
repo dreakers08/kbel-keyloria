@@ -102,7 +102,7 @@ export async function GET() {
   };
 
   const safeJson = JSON.stringify(bootstrap).replace(/</g, "\\u003c");
-  const scriptTags = ENGINE_SCRIPTS.map((s) => `<script src="/engine/${s}"></script>`).join("\n");
+  const scriptTags = ENGINE_SCRIPTS.map((s) => `<script src="/engine/${s}?v=sd2"></script>`).join("\n");
 
   const html = `<!doctype html>
 <html lang="en">

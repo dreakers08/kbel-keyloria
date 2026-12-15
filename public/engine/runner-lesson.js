@@ -202,7 +202,7 @@ finish=function(){
  return _fin.apply(this,arguments)};
 function hybridClassicDone(ov){
  P.phase='done';clearInterval(P.idle);try{setTarget(null)}catch(e){}
- const len=ov?ov.len:P.text.length,ok=ov?ov.ok:len-P.mist.size,acc=Math.round(ok/Math.max(1,len)*100),secs=ov?(ov.secs||1):(performance.now()-P.start)/1000,wpm=Math.round(len/5/Math.max(secs/60,1/60)),stars=acc>=95?3:acc>=85?2:acc>=60?1:0;
+ const len=ov?ov.len:P.text.length,ok=ov?ov.ok:len-P.mist.size,acc=Math.round(ok/Math.max(1,len)*100),secs=ov?(ov.secs||1):(performance.now()-P.start)/1000,wpm=Math.round(len/5/Math.max(secs/60,1/60)),stars=acc>=80?3:acc>=60?2:acc>=35?1:0;
  const c=HY.c={len,ok,acc,wpm,secs,stars};
  try{HY.vk=P.vkey;HY.vname=(document.querySelector('#s-play .fmeter .fname')||{}).textContent||''}catch(e){}   // the runner boss is the same Scrambler (same name, crowned like the classic boss)
  try{const v=document.getElementById('vil');v&&v.classList.add(stars?'pop':'laugh')}catch(e){}

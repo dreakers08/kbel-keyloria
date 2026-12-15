@@ -141,7 +141,7 @@ function wordDone(){const R=RUN,w=R.words[R.i],perfect=R.wordMiss===0;R.reveal=n
  save();R.phase='done';draw();const mid=document.querySelector('#s-spell .spmid');if(mid)mid.insertAdjacentHTML('beforeend',`<div class="spok ${perfect?'':'meh'}">${perfect?'✔ Perfect!':'✔ Got it. This one goes on your Tricky list.'}</div>`);
  try{perfect?sfx.ok&&sfx.ok():null}catch(e){}setTimeout(()=>{if(RUN===R)nextWord()},perfect?700:1400)}
 function end(){const R=RUN;RUN=null;if(!R)return;const n=R.res.length,perfect=R.res.filter(r=>!r.miss).length,acc=n?Math.round(perfect/n*100):0;
- const stars=acc>=90?3:acc>=70?2:acc>=40?1:0,win=R.mode!=='bee'||R.hp<=0,fam=R.src==='fam'?famById(R.id):null;
+ const stars=acc>=75?3:acc>=50?2:acc>=25?1:0,win=R.mode!=='bee'||R.hp<=0,fam=R.src==='fam'?famById(R.id):null;
  if(R.mode==='bee'&&win&&R.hearts>=3&&fam&&n>=8){const F=(SP().beeFl=SP().beeFl||{});F[R.id]=1;if(GRADES[fam.gi].sets.every((x,k)=>F['g'+fam.gi+'-'+k]))SP().beeFlawless=1}
  const bid=R.src==='fam'?R.id:R.src+':'+R.id,B=best(),prev=B[bid]||0,medalBefore=fam?gradeDone(fam.gi):true;
  if(stars>prev)B[bid]=stars;const medal=fam&&!medalBefore&&gradeDone(fam.gi);

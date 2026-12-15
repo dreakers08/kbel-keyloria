@@ -299,7 +299,7 @@ K.finishClassic=function(res){
  P.phase='done';try{clearInterval(P.idle)}catch(e){}try{setTarget(null)}catch(e){}
  P.mist=P.mist||new Set();P.fi=P.fi==null?P.i:P.fi;if(P.ff==null)P.ff=formNow(P.i);P.rightTxt=ok+'/'+len;
  S.time+=Math.round(secs);try{sessionSecs+=secs}catch(e){}S.rounds++;
- const stars=res.stars!=null?res.stars:acc>=95?3:acc>=85?2:acc>=60?1:0,pass=stars>=1;
+ const stars=res.stars!=null?res.stars:acc>=80?3:acc>=60?2:acc>=35?1:0,pass=stars>=1;
  const oldL=levelOf(S.xp);let xp=len+(pass?20*stars:5),gems=0,newCard=false,holoUp=false,badge=null,tierUp=null,tierF=null,evo=null,lucky=null,evoFrom=P.ff,holoF=null,holoForms=[];
  if(pass){const k=sk(P.i,P.s),prev=S.best[k]||0;gems=Math.max(0,stars-prev)*2+(prev===0?1:0);
   const f0=formNow(P.i);S.best[k]=Math.max(prev,stars);const f1=formNow(P.i),ck=P.i+'-'+f0;

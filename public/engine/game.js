@@ -598,7 +598,7 @@ function renderParents(){
  <div class="panel pbox"><h3>Accuracy by key</h3><div class="heat">${heat}</div><p class="note">Green is 95% or better, yellow 85 to 94%, red below 85%. Grey keys need more practice data.</p>
  ${weak.length?`<p style="margin:0">Keys to practice: ${weak.map(([c,a])=>`<span class="chip2">${c.toUpperCase()} ${Math.round(a*100)}%</span>`).join(' ')}</p>`:''}</div></div>
  <div class="panel pbox"><h3>Helping at home</h3><ul class="plist"><li><b>Short and often.</b> About 10 to 15 minutes a day works better than long sessions. Pop suggests a stretch break after 10 minutes.</li>
- <li><b>Accuracy before speed.</b> Stars come from accuracy, not speed. Aim for 85% or better before worrying about WPM.</li>
+ <li><b>Accuracy before speed.</b> Stars come from accuracy, not speed. Aim for 80% or better for 3 stars!</li>
  <li><b>Typical speeds</b> (<a href="https://www.typesy.com/reasonable-typing-speed-benchmarks-k-12/" target="_blank" rel="noopener">Typesy benchmarks</a>): grade 1 about 4 to 5 WPM, grade 2 about 8 to 10, grade 3 about 12 to 15.</li>
  <li><b>Eyes up.</b> Once letters feel easy, set the on-screen keyboard to "Hide learned" in Settings so your child looks at the screen, not the keys.</li>
  <li><b>Hints out loud.</b> The speech button in each game reads the current hint for early readers.</li></ul></div>`;
@@ -678,7 +678,7 @@ function glitchInput(ch,caps){
 }
 function endGlitch(win){
  G.done=true;setTarget(null);const acc=G.hits+G.errs?Math.round(G.hits/(G.hits+G.errs)*100):100;
- const grade=win&&acc>=95&&G.hearts>=4?'S':acc>=90&&win?'A':acc>=80?'B':'C';
+ const grade=win&&acc>=80&&G.hearts>=3?'S':acc>=70&&win?'A':acc>=55?'B':'C';
  const best=G.score>S.arc.glitch;if(best)S.arc.glitch=G.score;if(win)S.arc.gwin++;
  const gems=Math.floor(G.kills/3)+G.rescued+(win?3:0)+({S:3,A:2,B:1,C:0}[grade]);S.gems+=gems;S.xp+=G.hits;const egg=G.hits>10?dailyEgg():null;save();
  modal(`<h2>${win?'You win!':'Try again!'}</h2><div class="grade g${grade}">${grade}</div>${best?'<div class="banner gold">New best score!</div>':''}${eggBanner(egg)}
@@ -989,8 +989,8 @@ const _rp=renderParents;renderParents=function(){_rp();const t=$('#s-parents .to
  const weak=Object.entries(S.ks).filter(([c,k])=>k.h+k.m>=8).map(([c,k])=>[c,k.h/(k.h+k.m)]).sort((a,b)=>a[1]-b[1]).slice(0,4).filter(x=>x[1]<.9);
  const todo=[];
  if(n<3)todo.push('Play a few more rounds so the report can measure speed and accuracy.');
- else{if(acc<85)todo.push(`Accuracy is ${acc}%. Aim for 85% or better before speed. Slow down and watch the finger colors.`);
-  if(acc>=85&&next<999)todo.push(`Speed is ${wpm} words per minute. Reaching ${next} WPM would move to the next grade level.`);
+ else{if(acc<80)todo.push(`Accuracy is ${acc}%. Aim for 80% or better for 3 stars. Slow down and watch the finger colors.`);
+  if(acc>=80&&next<999)todo.push(`Speed is ${wpm} words per minute. Reaching ${next} WPM would move to the next grade level.`);
   if(weak.length)todo.push(`Tricky keys: ${weak.map(([c,a])=>c.toUpperCase()+' ('+Math.round(a*100)+'%)').join(', ')}. The Practice button on the map drills these.`);}
  const doneN=Object.values(S.best).filter(b=>b>=1).length,w=worldOf(Math.floor(nextStage()/8));
  todo.push(`Now in World ${w}: ${WORLDS[w-1].name}. ${doneN} of ${LESSONS.length*8} levels passed.`);
@@ -1232,7 +1232,7 @@ function arcReward(parts){const x=ARC_X();let tot=0;const rows=parts.filter(p=>p
  const bb=beastBeat();if(bb){tot+=bb[1];rows.push(`<div class="bbeat"><span>${bb[0]}</span><b>+${bb[1]}</b></div>`)}S.gems+=tot;
  const g=ICON.gem.replace('<svg','<svg width="26" height="26"');
  return {tot,html:`<div class="reward"><div class="rtot">${g}<b>+${tot}</b><span>diamonds</span></div>${rows.join('')}</div>`}}
-const accPts=a=>a>=95?3:a>=85?2:a>=70?1:0;
+const accPts=a=>a>=80?3:a>=60?2:a>=40?1:0;
 function patchRewardModal(r){const st=$('#mbox .rstats');if(!st)return;[...st.children].forEach(d=>{if(/Gems/.test(d.textContent))d.remove()});st.insertAdjacentHTML('afterend',r.html)}
 endMeteor=function(){G.done=true;setTarget(null);const acc=G.hits+G.errs?Math.round(G.hits/(G.hits+G.errs)*100):100,best=G.score>S.arc.meteor;if(best)S.arc.meteor=G.score;
  const mins=Math.max((performance.now()-(G.runStart||G.t0||performance.now()))/60000,1/60),wpm=Math.round(G.hits/5/mins);
@@ -1441,7 +1441,7 @@ function finish(){
  const len=P.text.length,acc=Math.round((len-P.mist.size)/len*100),mins=Math.max((performance.now()-P.start)/60000,1/60),wpm=Math.round(len/5/mins);
  const secs=(performance.now()-P.start)/1000;S.time+=Math.round(secs);sessionSecs+=secs;S.rounds++;
  if(P.mode==='place')return placeResult();
- const stars=acc>=95?3:acc>=85?2:acc>=60?1:0,pass=stars>=1;
+ const stars=acc>=80?3:acc>=60?2:acc>=35?1:0,pass=stars>=1;
  const oldL=levelOf(S.xp);let xp=len+(pass?20*stars:5),gems=0,newCard=false,holoUp=false,badge=null,tierUp=null,tierF=null,evo=null,lucky=null,evoFrom=P.ff,holoF=null,holoForms=[];
  if(pass&&!P.practice){const k=sk(P.i,P.s),prev=S.best[k]||0;gems=Math.max(0,stars-prev)*2+(prev===0?1:0);
   const f0=formNow(P.i);S.best[k]=Math.max(prev,stars);const f1=formNow(P.i),ck=P.i+'-'+f0;

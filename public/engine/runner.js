@@ -184,7 +184,7 @@ function startModal(){const L=level();
  <div class="rbtns"><button class="btn big" data-act="runGo">Go! (SPACE)</button></div></div>`)}
 function go(){closeModal();if(R.paused){R.phase=R.paused;R.paused=null}else if(R.phase==='ready'){R.phase='run';R.start=performance.now()}snd(523,.08,'square',.05)}
 function results(){
- let acc=Math.round(R.hits/Math.max(1,R.hits+R.miss)*100),stars=acc>=95?3:acc>=85?2:acc>=60?1:0,mins=Math.max((performance.now()-R.start)/60000,1/60),wpm=Math.round(R.typed/5/mins);
+ let acc=Math.round(R.hits/Math.max(1,R.hits+R.miss)*100),stars=acc>=80?3:acc>=60?2:acc>=35?1:0,mins=Math.max((performance.now()-R.start)/60000,1/60),wpm=Math.round(R.typed/5/mins);
  if(custom&&custom.adjust){try{const a=custom.adjust({stars,acc,wpm,R})||{};if(a.stars!=null)stars=a.stars;if(a.acc!=null)acc=a.acc;if(a.wpm!=null)wpm=a.wpm}catch(e){console.error('[runner custom adjust]',e)}}   // adjust(info) may override stars/acc/wpm (hybrid Boss Test: combined with the classic part)
  const name=SPECIES[R.sp].n[0];const st=[1,2,3].map(k=>ICON.star.replace('<svg',`<svg class="${k<=stars?'on':''}"`)).join('');
  if(!custom&&!opt.hard&&stars>0&&opt.lv+1<LV.length)store.set('unl',Math.max(store.get('unl',1),opt.lv+2));
